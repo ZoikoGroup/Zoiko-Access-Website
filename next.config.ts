@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  images: { unoptimized: true },
   experimental: {
     agentFeedback: true,
     cpus: 4,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -16,21 +15,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async rewrites() {
-    return [
-      {
-        source: "/private_practices",
-        destination: "/private-practices",
-      },
-    ];
-  },
+  // REMOVED for static hosting:
+  //   cacheComponents: true, partialPrefetching: true
+  //     These rely on a Next.js server to fill in dynamic parts of a page,
+  //     so they don't fit a static export.
+  //   rewrites() for /private_practices
+  //     Not supported with output: "export". Now done in Caddy.
 };
 
-export default nextConfig;
-// next.config.js (CommonJS)
-const nextConfig = { output: 'export', images: { unoptimized: true } };
-module.exports = nextConfig;
-
-// next.config.mjs
-const nextConfig = { output: 'export', images: { unoptimized: true } };
 export default nextConfig;
