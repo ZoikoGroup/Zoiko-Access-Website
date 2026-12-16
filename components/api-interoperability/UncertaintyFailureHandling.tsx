@@ -91,7 +91,7 @@ export default function UncertaintyFailureHandling() {
         <div className="max-w-3xl">
           <div className="mb-3">
             <span className="rounded-md bg-white/10 px-2.5 py-1 font-mono text-[12px] font-semibold text-[#B7A6FF] backdrop-blur-md">
-              // failure_handling
+              {"// failure_handling"}
             </span>
           </div>
 
@@ -148,12 +148,12 @@ export default function UncertaintyFailureHandling() {
             {/* Right JSON / Code Block Box */}
             <div className="rounded-2xl border border-white/10 bg-[#FFFFFF0D] p-6 font-mono text-[13px] text-blue-200/90 shadow-inner lg:col-span-5">
               <span className="block text-[12px] text-blue-300/40">
-                // Illustrative
+                {"// Illustrative"}
               </span>
               <div className="mt-2 space-y-1">
                 <p>
                   <span className="text-purple-300">status:</span>{" "}
-                  <span className="text-amber-300">"{activeTab.status}"</span>
+                  <span className="text-amber-300">&quot;{activeTab.status}&quot;</span>
                 </p>
                 <p>
                   <span className="text-purple-300">attempts:</span>{" "}
@@ -161,7 +161,7 @@ export default function UncertaintyFailureHandling() {
                 </p>
                 <p>
                   <span className="text-purple-300">shown_as:</span>{" "}
-                  <span className="text-amber-300">"{activeTab.shownAs}"</span>
+                  <span className="text-amber-300">&quot;{activeTab.shownAs}&quot;</span>
                 </p>
               </div>
             </div>

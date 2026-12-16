@@ -67,7 +67,7 @@ export default function CapabilityFamiliesConnect() {
         <div className="max-w-3xl">
           <div className="mb-3">
             <span className="rounded-md bg-white/40 px-2.5 py-1 font-mono text-[12px] font-semibold text-[#1E1B4B] backdrop-blur-md">
-              // capability_families
+              {"// capability_families"}
             </span>
           </div>
 
