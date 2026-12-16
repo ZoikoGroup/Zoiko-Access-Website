@@ -81,7 +81,7 @@ export const NonSensitiveExample: React.FC = () => {
               {"\n  "}
               <span className="text-[#93c5fd]">&quot;scope&quot;</span>: <span className="text-[#86efac]">&quot;purpose_example&quot;</span>,
               {"\n  "}
-              <span className="text-[#93c5fd]">&quot;data&quot;</span>: <span className="text-slate-400">{"{"}</span> <span className="text-[#93c5fd]">&quot;reference&quot;</span>: <span className="text-[#86efac]">&quot;ref_example&quot;</span> <span className="text-slate-400">{"}"}</span> <span className="text-slate-500">// reference only</span>
+              <span className="text-[#93c5fd]">&quot;data&quot;</span>: <span className="text-slate-400">{"{"}</span> <span className="text-[#93c5fd]">&quot;reference&quot;</span>: <span className="text-[#86efac]">&quot;ref_example&quot;</span> <span className="text-slate-400">{"}"}</span> <span className="text-slate-500">{"// reference only"}</span>
               {"\n"}
               <span className="text-slate-400">{"}"}</span>
             </code>
