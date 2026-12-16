@@ -92,7 +92,7 @@ export default function TechnologyPartnersHero() {
                 {/* Code Content */}
                 <div className="p-5 font-mono text-[13px] leading-[1.7] text-blue-100">
                   <p className="text-blue-300/60">
-                    // illustrative only — not a live record
+                    {"// illustrative only — not a live record"}
                   </p>
                   <p>
                     <span className="text-purple-300">partner_type:</span>{" "}
