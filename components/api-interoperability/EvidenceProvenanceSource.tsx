@@ -22,7 +22,7 @@ export default function EvidenceProvenanceSource() {
         <div className="max-w-3xl">
           <div className="mb-3">
             <span className="rounded-md bg-[#0E1646] px-2.5 py-1 font-mono text-[12px] font-semibold text-[#B7A6FF]">
-              {"// provenance"}
+              // provenance
             </span>
           </div>
 

@@ -66,7 +66,7 @@ export default function PolicyGatesTable() {
         <div className="max-w-3xl">
           <div className="mb-3">
             <span className="rounded-md bg-white/10 px-2.5 py-1 font-mono text-[12px] font-semibold text-[#B7A6FF] backdrop-blur-md">
-              {"// policy_gates"}
+              // policy_gates
             </span>
           </div>
 
