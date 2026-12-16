@@ -61,7 +61,7 @@ export default function ImplementationPhases() {
         <div className="max-w-3xl">
           <div className="mb-3">
             <span className="rounded-md bg-[#F1F0FE] px-2.5 py-1 font-mono text-[12px] font-semibold text-[#7C3AED]">
-              {"// implementation_phases"}
+              // implementation_phases
             </span>
           </div>
 
