@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/navbar/Navbar";
 import Footer from "@/components/layout/footer/Footer";
+import CareikoWidget from "@/components/careiko/CareikoWidget";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,6 +34,13 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <CareikoWidget />
+        <noscript>
+          <p style={{ padding: "1rem", textAlign: "center" }}>
+            The Careiko chat needs JavaScript. Visit the{" "}
+            <a href="/help-center">Zoiko Access help centre</a> for contact options.
+          </p>
+        </noscript>
       </body>
     </html>
   );
