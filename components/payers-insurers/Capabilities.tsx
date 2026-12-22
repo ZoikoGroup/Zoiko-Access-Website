@@ -50,7 +50,7 @@ const items = [
 
 export default function Capabilities() {
   return (
-    <section id="capabilities" className={`w-full bg-white ${sectionY} ${sectionPad}`}>
+    <section id="capabilities" className={`w-full scroll-mt-24 bg-white ${sectionY} ${sectionPad}`}>
       <div className={`${inner} flex flex-col items-start gap-11`}>
         <SecHead
           eyebrow="Payer capabilities"

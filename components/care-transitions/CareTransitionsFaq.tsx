@@ -43,12 +43,10 @@ const faqList: FaqItem[] = [
 ];
 
 export default function CareTransitionsFaq() {
-  const [openIndexes, setOpenIndexes] = useState<number[]>([0]);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
-    setOpenIndexes((prev) =>
-      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
-    );
+    setOpenIndex((prev) => (prev === idx ? null : idx));
   };
 
   return (
@@ -95,7 +93,7 @@ export default function CareTransitionsFaq() {
           {/* Left FAQ Accordion List: Individual items with gap-[12px], no outer container */}
           <div className="flex flex-1 flex-col gap-[12px] lg:w-[843px]">
             {faqList.map((faq, idx) => {
-              const isOpen = openIndexes.includes(idx);
+              const isOpen = openIndex === idx;
               return (
                 <div
                   key={idx}

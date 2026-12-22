@@ -1,11 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronDown, MapPin } from "lucide-react";
+import { CARE_LOCATIONS } from "@/components/layout/SitePreferencesContext";
 
 export default function Step1Location() {
+  const [selectedLocation, setSelectedLocation] = useState("");
   return (
     <section
       id="step-1"
@@ -65,7 +68,7 @@ export default function Step1Location() {
               Context first. Permission separately.
             </h3>
 
-            {/* Dropdown UI Mockup */}
+            {/* Interactive Care Location Selector */}
             <div className="mt-6 flex flex-col gap-2">
               <label
                 htmlFor="care-location-preview"
@@ -73,16 +76,34 @@ export default function Step1Location() {
               >
                 Care location
               </label>
-              <div
-                id="care-location-preview"
-                className="flex h-12 w-full items-center justify-between rounded-[7px] border border-[#DFE5F0] bg-[#F6F9FC] px-4 text-[15px] font-normal text-[#273444]"
-              >
-                <div className="flex items-center gap-2.5">
-                  <MapPin className="h-4 w-4 text-[#6547BF]" aria-hidden="true" />
-                  <span>Choose care location</span>
-                </div>
-                <ChevronDown className="h-4 w-4 text-[#5E6B7D]" aria-hidden="true" />
+              <div className="relative">
+                <MapPin
+                  className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6547BF]"
+                  aria-hidden="true"
+                />
+                <select
+                  id="care-location-preview"
+                  value={selectedLocation}
+                  onChange={(e) => setSelectedLocation(e.target.value)}
+                  className="h-12 w-full cursor-pointer appearance-none rounded-[7px] border border-[#DFE5F0] bg-[#F6F9FC] pl-10 pr-10 text-[15px] font-normal text-[#273444] focus:border-[#6547BF] focus:bg-white focus:outline-none"
+                >
+                  <option value="">Choose care location</option>
+                  {CARE_LOCATIONS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5E6B7D]"
+                  aria-hidden="true"
+                />
               </div>
+              {selectedLocation ? (
+                <p className="text-[12.5px] text-[#6547BF]">
+                  Selected informational context: {selectedLocation}
+                </p>
+              ) : null}
             </div>
 
             {/* 3 Clarification Items */}

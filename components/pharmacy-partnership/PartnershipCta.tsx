@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 import Copy from "./Copy";
 import { fontPoppins } from "./fonts";
 import { Title, sectionPad } from "./ui";
@@ -22,18 +22,18 @@ export default function PartnershipCta() {
           />
         </p>
         <div className="flex w-full flex-wrap justify-center gap-[12px] pt-[12px]">
-          <Link
+          <SmoothHashLink
             href="#assessment-process"
             className={`${fontPoppins} flex items-center justify-center rounded-[8px] border border-solid border-transparent bg-white px-[22px] py-[12px] text-center text-[15.2px] font-semibold leading-[25px] text-[#4267d5]`}
           >
             Learn about our participation approach
-          </Link>
-          <Link
+          </SmoothHashLink>
+          <SmoothHashLink
             href="#related"
             className={`${fontPoppins} flex items-center justify-center rounded-[8px] border border-solid border-[rgba(255,255,255,0.55)] px-[22px] py-[12px] text-center text-[15.2px] font-semibold leading-[25px] text-white`}
           >
             Educational resources
-          </Link>
+          </SmoothHashLink>
         </div>
       </div>
     </section>

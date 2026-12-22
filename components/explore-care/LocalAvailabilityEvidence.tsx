@@ -1,3 +1,9 @@
+"use client";
+
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { CARE_LOCATIONS } from "@/components/layout/SitePreferencesContext";
+
 const content = {
   badge: "Local availability & evidence",
   title: "Global education. Specific local capabilities.",
@@ -35,6 +41,8 @@ const content = {
 };
 
 export default function LocalAvailabilityEvidence() {
+  const [selectedLocation, setSelectedLocation] = useState("");
+
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#F2EFFF] via-[#EEEAFE] to-[#D9CCFF] py-20 font-sans sm:py-28">
       <div className="relative mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-12">
@@ -73,13 +81,36 @@ export default function LocalAvailabilityEvidence() {
           <div className="flex flex-col rounded-3xl border border-[#E5E7EB] bg-white p-8 shadow-[0_10px_30px_rgba(110,80,200,0.06)] sm:p-10">
             {/* Location Section */}
             <div>
-              <span className="text-[12px] font-semibold text-[#6B7280]">
+              <label
+                htmlFor="explore-care-location"
+                className="text-[12px] font-semibold text-[#6B7280]"
+              >
                 {content.card.locationLabel}
-              </span>
-              <div className="mt-2 flex w-full items-center justify-between rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3.5 text-[15px] text-[#23327A]">
-                <span>{content.card.locationPlaceholder}</span>
-                <span className="text-sm text-[#9CA3AF]">▼</span>
+              </label>
+              <div className="relative mt-2">
+                <select
+                  id="explore-care-location"
+                  value={selectedLocation}
+                  onChange={(e) => setSelectedLocation(e.target.value)}
+                  className="w-full cursor-pointer appearance-none rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3.5 pr-10 text-[15px] text-[#23327A] focus:border-[#7657E8] focus:bg-white focus:outline-none"
+                >
+                  <option value="">{content.card.locationPlaceholder}</option>
+                  {CARE_LOCATIONS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]"
+                  aria-hidden="true"
+                />
               </div>
+              {selectedLocation ? (
+                <p className="mt-2 text-[12.5px] font-medium text-[#7657E8]">
+                  Selected location context: {selectedLocation}
+                </p>
+              ) : null}
             </div>
 
             {/* Sections List */}

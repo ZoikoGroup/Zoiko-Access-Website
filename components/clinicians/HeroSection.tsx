@@ -40,7 +40,7 @@ export function HeroSection() {
 
           <div className="mt-[26px] flex flex-wrap gap-5">
             <ButtonLink
-              href="#availability"
+              href="/locations-availability"
               variant="primary"
               className="w-[225px]"
             >
@@ -52,10 +52,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div
-          id="availability"
-          className="relative h-[360px] w-full flex-1 overflow-hidden rounded-[28px] rounded-tl-[100px] border border-solid border-[#d9d3f5] bg-white shadow-[0px_26px_60px_0px_rgba(47,66,203,0.18)] sm:h-[460px] lg:h-[521px] lg:rounded-tl-[150px]"
-        >
+        <div className="relative h-[360px] w-full flex-1 overflow-hidden rounded-[28px] rounded-tl-[100px] border border-solid border-[#d9d3f5] bg-white shadow-[0px_26px_60px_0px_rgba(47,66,203,0.18)] sm:h-[460px] lg:h-[521px] lg:rounded-tl-[150px]">
           <div className="absolute left-0 top-0 h-[805px] w-full">
             <Image
               src="/prof/111.png"

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 
 export default function ReferralCoordinationHero() {
   return (
@@ -101,7 +102,7 @@ export default function ReferralCoordinationHero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-[14px]">
-              <Link
+              <SmoothHashLink
                 href="#referral-journey"
                 className="inline-flex items-center justify-center transition-opacity hover:opacity-95"
                 style={{
@@ -117,7 +118,7 @@ export default function ReferralCoordinationHero() {
                 }}
               >
                 See the referral journey
-              </Link>
+              </SmoothHashLink>
               <Link
                 href="/care-transitions"
                 className="inline-flex items-center justify-center transition-colors hover:bg-slate-50"

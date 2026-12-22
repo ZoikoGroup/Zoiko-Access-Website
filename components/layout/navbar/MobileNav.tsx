@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Globe, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Globe, MapPin } from "lucide-react";
+import {
+  CARE_LOCATIONS,
+  SITE_LANGUAGES,
+  useSitePreferences,
+} from "../SitePreferencesContext";
 import { MENU } from "./data";
 
 type Props = {
@@ -11,6 +16,10 @@ type Props = {
 
 export default function MobileNav({ onNavigate }: Props) {
   const [open, setOpen] = useState<number | null>(null);
+  const [openPref, setOpenPref] = useState<"location" | "language" | null>(
+    null
+  );
+  const { location, setLocation, language, setLanguage } = useSitePreferences();
 
   return (
     <div
@@ -65,22 +74,108 @@ export default function MobileNav({ onNavigate }: Props) {
         })}
       </ul>
 
-      <div className="mt-5 flex flex-col gap-4">
-        <button
-          type="button"
-          className="inline-flex items-center gap-2 text-[14px] font-medium"
-        >
-          <MapPin className="h-4 w-4 text-[#6D4AD8]" aria-hidden="true" />
-          Choose location
-        </button>
-        <button
-          type="button"
-          className="inline-flex items-center gap-2 text-[14px] font-medium"
-        >
-          <Globe className="h-4 w-4 text-[#6D4AD8]" aria-hidden="true" />
-          English
-        </button>
-        <div className="flex flex-wrap gap-3">
+      <div className="mt-5 flex flex-col gap-3">
+        <div>
+          <button
+            type="button"
+            aria-expanded={openPref === "location"}
+            onClick={() =>
+              setOpenPref((prev) => (prev === "location" ? null : "location"))
+            }
+            className="inline-flex w-full cursor-pointer items-center justify-between py-1.5 text-[14px] font-medium text-[#1F2937]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-[#6D4AD8]" aria-hidden="true" />
+              {location || "Choose location"}
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${
+                openPref === "location" ? "rotate-180" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+          {openPref === "location" ? (
+            <ul className="mt-1 rounded-lg border border-[#E8EAEE] bg-[#F9FAFB] py-1">
+              {CARE_LOCATIONS.map((item) => {
+                const selected = location === item;
+                return (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLocation(item);
+                        setOpenPref(null);
+                      }}
+                      className={`flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left text-[13px] ${
+                        selected
+                          ? "font-semibold text-[#6D4AD8]"
+                          : "text-[#3F3F46]"
+                      }`}
+                    >
+                      <span>{item}</span>
+                      {selected ? (
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </div>
+
+        <div>
+          <button
+            type="button"
+            aria-expanded={openPref === "language"}
+            onClick={() =>
+              setOpenPref((prev) => (prev === "language" ? null : "language"))
+            }
+            className="inline-flex w-full cursor-pointer items-center justify-between py-1.5 text-[14px] font-medium text-[#1F2937]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Globe className="h-4 w-4 text-[#6D4AD8]" aria-hidden="true" />
+              {language}
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${
+                openPref === "language" ? "rotate-180" : ""
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+          {openPref === "language" ? (
+            <ul className="mt-1 rounded-lg border border-[#E8EAEE] bg-[#F9FAFB] py-1">
+              {SITE_LANGUAGES.map((item) => {
+                const selected = language === item.label;
+                return (
+                  <li key={item.code}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLanguage(item.label);
+                        setOpenPref(null);
+                      }}
+                      className={`flex w-full cursor-pointer items-center justify-between px-3 py-2 text-left text-[13px] ${
+                        selected
+                          ? "font-semibold text-[#6D4AD8]"
+                          : "text-[#3F3F46]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {selected ? (
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : null}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </div>
+
+        <div className="mt-1 flex flex-wrap gap-3">
           <Link
             href="/login"
             onClick={onNavigate}

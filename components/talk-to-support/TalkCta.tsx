@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 import Copy from "./Copy";
 import SectionHeading from "./SectionHeading";
 
@@ -48,12 +49,12 @@ export default function TalkCta() {
 
         <div className="flex w-full flex-col items-start pt-[22px] lg:min-w-px lg:flex-1">
           <div className="flex w-full flex-col items-start gap-[12px] lg:h-[48px] lg:flex-row lg:flex-wrap">
-            <Link
+            <SmoothHashLink
               href="#help-topics"
               className="flex min-h-[48px] w-full items-center justify-center rounded-[12px] border-2 border-solid border-white bg-white px-[18px] py-[12px] text-center text-[16px] font-semibold leading-[normal] text-[#241c59] lg:w-auto lg:self-stretch lg:justify-start lg:px-[24px] lg:py-0"
             >
               Explore help topics
-            </Link>
+            </SmoothHashLink>
             <Link
               href="/care-pathways"
               className="flex min-h-[48px] w-full items-center justify-center rounded-[12px] border-2 border-solid border-[rgba(255,255,255,0.7)] px-[18px] py-[12px] text-center text-[16px] font-semibold leading-[normal] text-white lg:w-auto lg:self-stretch lg:justify-start lg:px-[24px] lg:py-0"

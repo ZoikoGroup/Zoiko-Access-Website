@@ -47,7 +47,7 @@ export default function ReferralJourneyStages() {
   return (
     <section
       id="referral-journey"
-      className="w-full py-[70px]"
+      className="w-full scroll-mt-24 py-[70px]"
       style={{
         background: "linear-gradient(90deg, #F1EEFE 0%, #DED6FF 100%)",
       }}

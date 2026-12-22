@@ -65,7 +65,7 @@ export default function ProcessSteps() {
                 {String(index + 1).padStart(2, "0")}
               </span>
 
-              <div className="flex flex-1 flex-col border-t-2 border-[#BCC8F0] pt-5">
+              <div className="flex flex-1 flex-col rounded-2xl border border-[#B9AEF2] bg-white p-5 shadow-[0_6px_20px_rgba(35,50,122,0.08)]">
                 <h3 className="pb-3 text-[20px] font-bold leading-6 tracking-[-0.02em] text-[#23327A] [font-family:var(--font-poppins)]">
                   {step.title}
                 </h3>
@@ -73,7 +73,7 @@ export default function ProcessSteps() {
                   {step.description}
                 </p>
                 <div className="min-h-6 flex-1" aria-hidden="true" />
-                <p className="border-t border-[#D6CCF3] pt-3.5 text-[12px] leading-5 text-[#5E6B85]">
+                <p className="mt-4 border-t border-[#D6CCF3] pt-3.5 text-[12px] leading-5 text-[#5E6B85]">
                   <strong className="font-bold text-[#23327A]">
                     Responsible owner:
                   </strong>{" "}
