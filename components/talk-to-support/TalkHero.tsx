@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 import Copy from "./Copy";
 import Eyebrow from "./Eyebrow";
 import SupportRouteIllustration from "./SupportRouteIllustration";
@@ -66,18 +67,18 @@ export default function TalkHero() {
           </p>
 
           <div className="flex w-full flex-col items-start gap-[12px] pt-[8px] lg:h-[64px] lg:flex-row lg:flex-wrap lg:py-[8px]">
-            <Link
+            <SmoothHashLink
               href="#help-topics"
               className="flex min-h-[48px] w-full items-center justify-center rounded-[12px] border-2 border-solid border-[#4267d5] bg-[#4267d5] px-[18px] py-[12px] text-center text-[16px] font-semibold leading-[normal] text-white lg:w-auto lg:self-stretch lg:px-[24px] lg:py-0"
             >
               Find help for your question
-            </Link>
-            <Link
+            </SmoothHashLink>
+            <SmoothHashLink
               href="#care-location"
               className="flex min-h-[48px] w-full items-center justify-center rounded-[12px] border-2 border-solid border-[#4267d5] bg-white px-[18px] py-[12px] text-center text-[16px] font-semibold leading-[normal] text-[#4267d5] lg:w-auto lg:self-stretch lg:px-[24px] lg:py-0"
             >
               Check local availability
-            </Link>
+            </SmoothHashLink>
           </div>
 
           <div className="w-full max-w-[728.17px] rounded-br-[14px] rounded-tr-[14px] border-l-4 border-solid border-[#8e7bef] bg-[#f4f2ff] px-[18px] pb-[13.7px] pt-[21.6px] lg:hidden">

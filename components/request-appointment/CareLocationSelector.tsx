@@ -14,6 +14,15 @@ const LOCATIONS = [
   "United States (Regional Information)",
   "Canada (Provincial Information)",
   "Australia (Medicare System)",
+  "Ireland (HSE)",
+  "Germany (Statutory & Private Care)",
+  "France (Assurance Maladie)",
+  "Spain (Sistema Nacional de Salud)",
+  "Netherlands (Zorgverzekeringswet)",
+  "India (ABDM / Regional Care)",
+  "Singapore (MOH Regional Network)",
+  "New Zealand (Te Whatu Ora)",
+  "United Arab Emirates (DHA / DoH)",
   "Other International Jurisdiction",
 ];
 

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 
 export default function ReferralNextStepCta() {
   return (
@@ -96,7 +97,7 @@ export default function ReferralNextStepCta() {
             >
               Explore related clinician topics
             </Link>
-            <Link
+            <SmoothHashLink
               href="#referral-journey"
               className="inline-flex items-center justify-center transition-colors hover:bg-white/10"
               style={{
@@ -112,7 +113,7 @@ export default function ReferralNextStepCta() {
               }}
             >
               Review the referral journey
-            </Link>
+            </SmoothHashLink>
           </div>
         </div>
       </div>

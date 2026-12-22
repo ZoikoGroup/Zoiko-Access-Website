@@ -9,11 +9,11 @@ interface Stage {
   title: string;
 }
 
-// Exactly matching Figma node-id 656:1964 and Image 2 ordering
+// Sequential 7-stage referral intake lifecycle
 const stages: Stage[] = [
   { number: 1, title: "Prepared" },
-  { number: 3, title: "Transport acknowledged" },
   { number: 2, title: "Submitted" },
+  { number: 3, title: "Transport acknowledged" },
   { number: 4, title: "Operationally received" },
   { number: 5, title: "Under clinical review" },
   { number: 6, title: "Accepted / declined / needs information" },
@@ -81,9 +81,9 @@ export default function SevenStageLifecycle() {
                       {stage.number}
                     </div>
 
-                    {/* Label Pill Box (height: 48px, max-width: 548px, rounded-[20px], bg: white) */}
+                    {/* Label Pill Box (min-height: 48px, max-width: 548px, rounded-[20px], bg: white) */}
                     <div
-                      className={`flex h-[48px] w-full max-w-[548px] items-center rounded-[20px] bg-white px-5 shadow-sm transition-all ${
+                      className={`flex min-h-[48px] w-full max-w-[548px] items-center rounded-[20px] bg-white px-5 py-2 shadow-sm transition-all ${
                         isActive
                           ? "ring-2 ring-[#C9B8FF] shadow-md"
                           : "hover:shadow-md"

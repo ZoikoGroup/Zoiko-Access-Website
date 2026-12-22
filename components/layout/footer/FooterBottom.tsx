@@ -1,8 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { DISCLAIMERS, LEGAL_LINKS } from "./data";
 
 export default function FooterBottom() {
+  const handleBackToTop = () => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  };
   return (
     <div className="bg-white">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 py-8 sm:px-10 lg:flex-row lg:items-end lg:justify-between lg:px-12">
@@ -32,13 +43,14 @@ export default function FooterBottom() {
           </p>
         </div>
 
-        <Link
-          href="#"
-          className="inline-flex w-fit items-center gap-2 rounded-lg bg-[#4267D5] px-6 py-4 text-[14px] font-medium text-white transition-opacity hover:opacity-90"
+        <button
+          type="button"
+          onClick={handleBackToTop}
+          className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-lg bg-[#4267D5] px-6 py-4 text-[14px] font-medium text-white transition-opacity hover:opacity-90"
         >
           Back to top
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
-        </Link>
+        </button>
       </div>
     </div>
   );

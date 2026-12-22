@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 import Copy from "./Copy";
 import FigmaImage from "./FigmaImage";
 import { fontPoppins } from "./fonts";
@@ -54,12 +55,12 @@ export default function PayersHero() {
               />
             </p>
             <div className="flex flex-wrap gap-3 pb-[13px] pt-[17px]">
-              <Link
-                href="/payers-insurers#capabilities"
+              <SmoothHashLink
+                href="#capabilities"
                 className="flex min-h-[46px] items-center justify-center rounded-[10px] border-2 border-solid border-transparent bg-[#7657e8] px-[22px] text-[15px] font-semibold leading-[24px] text-white"
               >
                 Explore payer capabilities →
-              </Link>
+              </SmoothHashLink>
               <Link
                 href="/implementation-approach"
                 className="flex min-h-[46px] items-center justify-center rounded-[10px] border-2 border-solid border-white px-[22px] text-[15px] font-semibold leading-[24px] text-white"

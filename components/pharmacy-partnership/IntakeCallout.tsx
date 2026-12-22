@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 import FigmaImage from "./FigmaImage";
 import { fontPoppins } from "./fonts";
 import { Eyebrow, inner, sectionPad } from "./ui";
@@ -37,12 +37,12 @@ export default function IntakeCallout() {
             notice, spam protection, monitoring and rollback are all verified.
           </p>
           <div className="flex w-full flex-wrap items-center gap-[12px] pt-[20px] lg:pt-[23px]">
-            <Link
+            <SmoothHashLink
               href="#assessment-process"
               className={`${fontPoppins} flex h-[51px] items-center rounded-[8px] border border-solid border-transparent bg-[#7657e8] px-[22px] text-center text-[15.2px] font-semibold leading-[25px] text-white`}
             >
               Learn about our participation approach
-            </Link>
+            </SmoothHashLink>
             <span className="rounded-full bg-[#fff0d9] px-[12px] pb-[4px] pt-[3px] text-[11.5px] font-semibold leading-[19px] text-[#7a4b00]">
               Contact route not open
             </span>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 import Copy from "./Copy";
 import { fontPoppins } from "./fonts";
 import { Eyebrow, inner, sectionPad, sectionY } from "./ui";
@@ -24,12 +25,12 @@ export default function PayersCta() {
           />
         </p>
         <div className="flex w-full flex-wrap justify-center gap-3 pt-[30px] pb-[7.4px]">
-          <Link
-            href="/payers-insurers#capabilities"
+          <SmoothHashLink
+            href="#capabilities"
             className="flex min-h-[46px] items-center justify-center rounded-[10px] border-2 border-solid border-transparent bg-white px-[22px] text-[15px] font-semibold leading-[24px] text-[#243b73]"
           >
             Explore payer capabilities →
-          </Link>
+          </SmoothHashLink>
           <Link
             href="/implementation-approach"
             className="flex min-h-[46px] items-center justify-center rounded-[10px] border-2 border-solid border-white px-[22px] text-[15px] font-semibold leading-[24px] text-white"

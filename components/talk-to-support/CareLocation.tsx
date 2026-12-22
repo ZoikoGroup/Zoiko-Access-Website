@@ -1,10 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
+import { CARE_LOCATIONS } from "@/components/layout/SitePreferencesContext";
 import Copy from "./Copy";
 import Eyebrow from "./Eyebrow";
 import SectionHeading from "./SectionHeading";
 import { fontPoppins, fontSora } from "./fonts";
 
 export default function CareLocation() {
+  const [selectedLocation, setSelectedLocation] = useState("");
   return (
     <section
       id="care-location"
@@ -61,16 +67,26 @@ export default function CareLocation() {
                 Care location
               </label>
 
-              <select
-                id="talk-to-support-location"
-                name="location"
-                defaultValue=""
-                className="block h-[52px] w-full appearance-none rounded-[12px] border border-solid border-[#b9b0ea] bg-white pl-[18px] pr-[30px] text-[16px] font-normal leading-[20px] text-[#241c59]"
-              >
-                <option value="" disabled>
-                  Choose care location
-                </option>
-              </select>
+              <div className="relative w-full">
+                <select
+                  id="talk-to-support-location"
+                  name="location"
+                  value={selectedLocation}
+                  onChange={(e) => setSelectedLocation(e.target.value)}
+                  className="block h-[52px] w-full cursor-pointer appearance-none rounded-[12px] border border-solid border-[#b9b0ea] bg-white pl-[18px] pr-[44px] text-[16px] font-normal leading-[20px] text-[#241c59] focus:border-[#4267d5] focus:outline-none"
+                >
+                  <option value="">Choose care location</option>
+                  {CARE_LOCATIONS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-[16px] top-1/2 size-[20px] -translate-y-1/2 text-[#5e5a86]"
+                  aria-hidden="true"
+                />
+              </div>
 
               <p className="w-full max-w-[617.34px] pt-[1.385px] text-[14.4px] font-normal leading-[23.76px] text-[#5e5a86] lg:pt-[2px]">
                 <Copy
@@ -90,8 +106,9 @@ export default function CareLocation() {
                   Review support availability
                 </Link>
                 <button
-                  type="reset"
-                  className="flex min-h-[48px] w-full items-center justify-center px-[18px] py-[14.5px] text-center text-[15.2px] font-semibold leading-[normal] text-[#4267d5] lg:w-auto lg:px-[4px]"
+                  type="button"
+                  onClick={() => setSelectedLocation("")}
+                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-center px-[18px] py-[14.5px] text-center text-[15.2px] font-semibold leading-[normal] text-[#4267d5] hover:underline lg:w-auto lg:px-[4px]"
                 >
                   Clear selection
                 </button>

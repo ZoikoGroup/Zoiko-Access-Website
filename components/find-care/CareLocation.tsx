@@ -1,11 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CARE_LOCATIONS } from "@/components/layout/SitePreferencesContext";
 import Copy from "./Copy";
 import Eyebrow from "./Eyebrow";
 import SectionHeading from "./SectionHeading";
 import { fontPoppins, fontSora } from "./fonts";
 
 export default function CareLocation() {
+  const [selectedLocation, setSelectedLocation] = useState("");
   return (
     <section
       id="care-location"
@@ -71,12 +76,16 @@ export default function CareLocation() {
                 <select
                   id="find-care-location"
                   name="location"
-                  defaultValue=""
-                  className="block h-[52px] w-full appearance-none rounded-[12px] border border-solid border-[#b9b0ea] bg-white pl-[18px] pr-[30px] text-[16px] font-normal leading-[20px] text-[#241c59] lg:h-[56px] lg:pr-[54px]"
+                  value={selectedLocation}
+                  onChange={(e) => setSelectedLocation(e.target.value)}
+                  className="block h-[52px] w-full cursor-pointer appearance-none rounded-[12px] border border-solid border-[#b9b0ea] bg-white pl-[18px] pr-[30px] text-[16px] font-normal leading-[20px] text-[#241c59] focus:border-[#4267d5] focus:outline-none lg:h-[56px] lg:pr-[54px]"
                 >
-                  <option value="" disabled>
-                    Choose care location
-                  </option>
+                  <option value="">Choose care location</option>
+                  {CARE_LOCATIONS.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
                 </select>
                 <Image
                   src="/find-care/icon-select-arrow.svg"
@@ -110,8 +119,9 @@ export default function CareLocation() {
                   Review directory availability
                 </Link>
                 <button
-                  type="reset"
-                  className="flex min-h-[48px] w-full items-center justify-center px-[18px] py-[14.5px] text-center text-[15.2px] font-semibold leading-[normal] text-[#4267d5] lg:w-auto lg:px-[4px]"
+                  type="button"
+                  onClick={() => setSelectedLocation("")}
+                  className="flex min-h-[48px] w-full cursor-pointer items-center justify-center px-[18px] py-[14.5px] text-center text-[15.2px] font-semibold leading-[normal] text-[#4267d5] hover:underline lg:w-auto lg:px-[4px]"
                 >
                   Clear selection
                 </button>

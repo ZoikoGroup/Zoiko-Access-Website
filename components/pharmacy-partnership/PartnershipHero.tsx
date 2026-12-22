@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import SmoothHashLink from "@/components/shared/SmoothHashLink";
 import Copy from "./Copy";
 import FigmaImage, { type ImageBox } from "./FigmaImage";
 import { fontPoppins } from "./fonts";
@@ -88,18 +88,18 @@ export default function PartnershipHero() {
         </p>
 
         <div className="flex w-full flex-wrap justify-center gap-[12px] pb-[6.6px] pt-[8.6px]">
-          <Link
+          <SmoothHashLink
             href="#assessment-process"
             className={`${fontPoppins} flex items-center rounded-[8px] border border-solid border-transparent bg-[#7657e8] px-[22px] py-[12px] text-center text-[15.2px] font-semibold leading-[25px] text-white`}
           >
             Learn about our participation approach
-          </Link>
-          <Link
+          </SmoothHashLink>
+          <SmoothHashLink
             href="#proposition"
             className={`${fontPoppins} flex items-center rounded-[8px] border border-solid border-[#dcd6f2] bg-white px-[22px] py-[12px] text-center text-[15.2px] font-semibold leading-[25px] text-[#243b73]`}
           >
             How participation works
-          </Link>
+          </SmoothHashLink>
         </div>
 
         <div className="grid w-full grid-cols-1 items-end gap-4 pt-[32.6px] sm:grid-cols-3 lg:flex lg:h-[506px] lg:w-[1206px] lg:max-w-none lg:justify-between lg:gap-0">
