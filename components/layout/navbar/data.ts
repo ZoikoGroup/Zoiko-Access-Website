@@ -250,7 +250,11 @@ export const MENU: readonly MenuItem[] = [
     imageAlt: "Woman seated across a table meeting with two colleagues",
     columns: [
       [
-        l("Workplace & community", Building2, "/workplace-community"),
+        l(
+          "Workplace & community",
+          Building2,
+          "/organizations-care-programs-population",
+        ),
         l(
           "Employers & occupational health",
           Briefcase,
@@ -260,19 +264,43 @@ export const MENU: readonly MenuItem[] = [
         l("Nonprofits & NGOs", Heart, "/nonprofits-ngos"),
       ],
       [
-        l("Public systems", Landmark, "/public-systems"),
-        l("Government & public health", Landmark, "/organizations-government-public-health"),
+        l(
+          "Public systems",
+          Landmark,
+          "/organizations-government-public-health",
+        ),
+        l(
+          "Government & public health",
+          Landmark,
+          "/organizations-government-public-health",
+        ),
         l(
           "Health systems & regional networks",
           Hospital,
           "/organizations-health-systems-regional-networks",
         ),
-        l("Care programs & policy", ClipboardList, "/organizations-care-programs-population"),
+        l(
+          "Care programs & policy",
+          ClipboardList,
+          "/organizations-care-programs-population",
+        ),
       ],
       [
-        l("Research & programs", FlaskConical, "/research-programs"),
-        l("Research institutions", GraduationCap, "/organizations-research-institutions"),
-        l("Program implementation", Network, "/organizations-program-implementation"),
+        l(
+          "Research & programs",
+          FlaskConical,
+          "/organizations-program-implementation",
+        ),
+        l(
+          "Research institutions",
+          GraduationCap,
+          "/organizations-research-institutions",
+        ),
+        l(
+          "Program implementation",
+          Network,
+          "/organizations-program-implementation",
+        ),
         l("Discuss a program", MessageCircle, "/institutional-team"),
       ],
     ],
@@ -299,7 +327,7 @@ export const MENU: readonly MenuItem[] = [
       [
         l("Partner onboarding", UserPlus, "/become-partner"),
         l("Certification framework", Award, "/partners-certification-framework"),
-        l("Developer documentation", BookOpen, "/developer-docs"),
+        l("Developer documentation", BookOpen, "/partners-developer-documentation"),
         l("Become a partner", Handshake, "/become-partner"),
       ],
     ],
@@ -314,7 +342,11 @@ export const MENU: readonly MenuItem[] = [
       [
         l("Get answers", HelpCircle, "/talk-to-support"),
         l("Help center", Headphones, "/help-center"),
-        l("Frequently asked questions", HelpCircle, "/faqs"),
+        l(
+          "Frequently asked questions",
+          HelpCircle,
+          "/resources-frequently-asked-questions",
+        ),
         l(
           "Healthcare navigation guide",
           Compass,
@@ -322,14 +354,22 @@ export const MENU: readonly MenuItem[] = [
         ),
       ],
       [
-        l("Safety & rights", Shield, "/talk-to-support"),
-        l("Safety and emergency", AlertTriangle, "/talk-to-support"),
-        l("Accessibility", Accessibility, "/accessibility"),
-        l("Privacy and your information", Lock, "/privacy-permissions"),
+        l("Safety & rights", Shield, "/resources-safety-and-emergencies"),
+        l(
+          "Safety and emergency",
+          AlertTriangle,
+          "/resources-safety-and-emergencies",
+        ),
+        l("Accessibility", Accessibility, "/resources-accessibility"),
+        l(
+          "Privacy and your information",
+          Lock,
+          "/resources-privacy-and-your-information",
+        ),
       ],
       [
-        l("Keep informed", Bell, "/keep-informed"),
-        l("News and insights", Newspaper, "/news-insights"),
+        l("Keep informed", Bell, "/resources-news-and-insights"),
+        l("News and insights", Newspaper, "/resources-news-and-insights"),
         l("Contact support", Headphones, "/talk-to-support"),
       ],
     ],
@@ -360,7 +400,7 @@ export const MENU: readonly MenuItem[] = [
       [
         l("Connect with us", MessageCircle, "/talk-to-support"),
         l("Careers", Briefcase, "/careers"),
-        l("Media & press", Newspaper, "/media-press"),
+        l("Media & press", Newspaper, "/resources-news-and-insights"),
         l("Legal notices", Scale, "/legal-notices"),
       ],
     ],

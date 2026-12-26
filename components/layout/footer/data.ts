@@ -45,9 +45,9 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
       { label: "Privacy & permissions", href: "/privacy-permissions" },
       {
         label: "Health information access",
-        href: "/privacy-permissions",
+        href: "/health-information-access",
       },
-      { label: "Accessible help", href: "/talk-to-support" },
+      { label: "Accessible help", href: "/accessible-help" },
     ],
   },
   {
@@ -99,16 +99,22 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
     title: "Resources",
     icon: BookOpen,
     links: [
-      { label: "Help center", href: "/talk-to-support" },
-      { label: "FAQs", href: "/faqs" },
+      { label: "Help center", href: "/help-center" },
+      { label: "FAQs", href: "/resources-frequently-asked-questions" },
       {
         label: "Healthcare navigation guide",
         href: "/navigation-guide",
       },
-      { label: "Safety & emergencies", href: "/talk-to-support" },
-      { label: "Accessibility", href: "/accessibility" },
-      { label: "Privacy & your information", href: "/privacy-permissions" },
-      { label: "News & insights", href: "/news-insights" },
+      {
+        label: "Safety & emergencies",
+        href: "/resources-safety-and-emergencies",
+      },
+      { label: "Accessibility", href: "/resources-accessibility" },
+      {
+        label: "Privacy & your information",
+        href: "/resources-privacy-and-your-information",
+      },
+      { label: "News & insights", href: "/resources-news-and-insights" },
     ],
   },
   {
@@ -170,7 +176,7 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
       },
       {
         label: "Health systems & regional networks",
-        href: "/hospitals-clinics",
+        href: "/organizations-health-systems-regional-networks",
       },
       { label: "Nonprofits & NGOs", href: "/nonprofits-ngos" },
       { label: "Research institutions", href: "/organizations-research-institutions" },
@@ -188,7 +194,7 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
         label: "Clinical responsibility",
         href: "/clinical-responsibility",
       },
-      { label: "Media & press", href: "/media-press" },
+      { label: "Media & press", href: "/resources-news-and-insights" },
     ],
   },
   {
@@ -196,13 +202,19 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
     icon: ShieldCheck,
     links: [
       { label: "Help center", href: "/help-center" },
-      { label: "Safety & emergencies", href: "/talk-to-support" },
-      { label: "Privacy policy", href: "/privacy-policy" },
+      {
+        label: "Safety & emergencies",
+        href: "/resources-safety-and-emergencies",
+      },
+      {
+        label: "Privacy policy",
+        href: "/resources-privacy-and-your-information",
+      },
       { label: "Terms of use", href: "/terms-of-use" },
       { label: "Cookie notice", href: "/cookie-notice" },
-      { label: "Accessibility statement", href: "/accessibility-statement" },
+      { label: "Accessibility statement", href: "/resources-accessibility" },
       { label: "Legal notices", href: "/legal-notices" },
-      { label: "Cookie preferences", href: "/cookie-preferences" },
+      { label: "Cookie preferences", href: "/privacy-permissions" },
     ],
   },
 ] as const;
@@ -231,18 +243,18 @@ export const OFFICES = [
 
 export const HELP_LINKS: readonly FooterLink[] = [
   { label: "Help", href: "/talk-to-support" },
-  { label: "Privacy", href: "/privacy-policy" },
-  { label: "Accessibility", href: "/accessibility" },
+  { label: "Privacy", href: "/resources-privacy-and-your-information" },
+  { label: "Accessibility", href: "/resources-accessibility" },
 ] as const;
 
 export const LEGAL_LINKS: readonly FooterLink[] = [
-  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Privacy Policy", href: "/resources-privacy-and-your-information" },
   { label: "Terms of Use", href: "/terms-of-use" },
   { label: "Cookie Notice", href: "/cookie-notice" },
-  { label: "Accessibility", href: "/accessibility" },
+  { label: "Accessibility", href: "/resources-accessibility" },
   { label: "Legal Notices", href: "/legal-notices" },
   { label: "Sitemap", href: "/sitemap" },
-  { label: "Cookie Preferences", href: "/cookie-preferences" },
+  { label: "Cookie Preferences", href: "/privacy-permissions" },
 ] as const;
 
 export const TAGLINE = [
