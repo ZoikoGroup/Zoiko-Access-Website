@@ -1,120 +1,101 @@
-"use client";
+import Image from "next/image";
+import { DARK_RADIAL_SECTION, GRADIENT_TEXT_DARK, PillEyebrow } from "./shared";
 
-import { User, FileText, Scale, Building2, CheckCircle2, ArrowRight } from "lucide-react";
+const SEQUENCE_ITEMS = [
+  {
+    title: "Sent",
+    body: "Transport or dispatch evidence only; not delivery or approval.",
+    conflict: false,
+  },
+  {
+    title: "Received",
+    body: "Receiving source acknowledgment; not permission or clinical decision.",
+    conflict: false,
+  },
+  {
+    title: "Verified",
+    body: "Required checks completed in defined scope; not automatically actioned.",
+    conflict: false,
+  },
+  {
+    title: "Authorized / declined",
+    body: "An explicit responsible decision; not assumed from receipt.",
+    conflict: false,
+  },
+  {
+    title: "Actioned",
+    body: "Specific source-confirmed action evidence; no automatic clinical outcome.",
+    conflict: false,
+  },
+  {
+    title: "Unknown / conflict",
+    body: "No positive claim; reconcile with the authoritative source.",
+    conflict: true,
+  },
+];
 
 export default function RequestToOutcome() {
-  const steps = [
-    {
-      icon: User,
-      title: "Actor",
-      subtitle: "Someone acts",
-      isPrimary: false,
-    },
-    {
-      icon: FileText,
-      title: "Scoped request",
-      subtitle: "One defined action",
-      isPrimary: false,
-    },
-    {
-      icon: Scale,
-      title: "Policy check",
-      subtitle: "Rules and identity",
-      isPrimary: false,
-    },
-    {
-      icon: Building2,
-      title: "Source decision",
-      subtitle: "The responsible organization",
-      isPrimary: true,
-    },
-    {
-      icon: CheckCircle2,
-      title: "Acknowledged outcome",
-      subtitle: "Recorded, not assumed",
-      isPrimary: false,
-    },
-  ];
-
   return (
-    <section className="w-full bg-[#f4f1ff] py-16 lg:py-20 border-t border-[#eee9ff]">
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12">
-        {/* Eyebrow */}
-        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#6d5ae6] uppercase">
-          <span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#6d5ae6]" />
-          <span>HOW INFORMATION SHARING WORKS</span>
+    <section className="w-full py-[50px]" style={DARK_RADIAL_SECTION}>
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[704px_1fr] gap-[20px] lg:gap-[60px] items-end">
+          <div>
+            <PillEyebrow dark>Requests &amp; decisions</PillEyebrow>
+            <h2 className="mt-[16px] font-[family-name:var(--font-poppins)] text-[32px] sm:text-[38px] lg:text-[44px] font-semibold leading-[1.1] tracking-[-0.02em] text-white">
+              A request is{" "}
+              <span style={GRADIENT_TEXT_DARK}>not an approval</span>
+            </h2>
+          </div>
+          <p className="max-w-[576px] lg:justify-self-end text-[16px] lg:text-[17.5px] leading-[28px] text-[#B7C1DE] lg:pb-[6px]">
+            A conceptual sequence showing how an authorized service should
+            <br className="hidden xl:inline" /> separate requests from
+            decisions. No actual request can be created
+            <br className="hidden xl:inline" /> here.
+          </p>
         </div>
 
-        {/* Section Heading */}
-        <h2 className="mb-4 font-bold tracking-tight text-[#111827] text-[30px] sm:text-[36px] lg:text-[40px] [font-family:var(--font-poppins)]">
-          From a request to a
-          <br className="hidden sm:inline" /> recorded outcome
-        </h2>
-
-        {/* Subtitle */}
-        <p className="mb-12 max-w-[640px] text-[14px] sm:text-[15px] leading-relaxed text-slate-500">
-          Request sent, received, verified, actioned and declined are different
-          things, and none of them is approved automatically.
-        </p>
-
-        {/* Flow Container */}
-        <div className="rounded-3xl border border-[#ede9fe] bg-white/70 p-6 sm:p-10 lg:p-12 shadow-[0_4px_30px_rgba(0,0,0,0.03)] backdrop-blur-sm">
-          <div className="flex flex-col items-center justify-between gap-4 lg:flex-row lg:gap-3">
-            {steps.map((step, index) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={index}
-                  className="flex w-full flex-col items-center lg:w-auto lg:flex-row lg:flex-1"
-                >
-                  {/* Step Card */}
-                  <div
-                    className={`flex w-full flex-col items-center justify-center rounded-2xl p-5 sm:p-6 text-center transition-all ${
-                      step.isPrimary
-                        ? "bg-[#5244e6] text-white shadow-xl shadow-indigo-500/20"
-                        : "border border-slate-100 bg-white text-slate-900 shadow-[0_2px_14px_rgba(0,0,0,0.03)]"
-                    }`}
-                  >
-                    {/* Icon */}
-                    <div
-                      className={`mb-3.5 flex h-11 w-11 items-center justify-center rounded-xl ${
-                        step.isPrimary
-                          ? "bg-white/20 text-white"
-                          : "bg-[#f5f3ff] text-[#6d5ae6]"
-                      }`}
-                    >
-                      <Icon className="h-5 w-5 stroke-[2]" />
-                    </div>
-
-                    {/* Title */}
-                    <h4
-                      className={`mb-1 text-[14px] sm:text-[15px] font-bold tracking-tight [font-family:var(--font-poppins)] ${
-                        step.isPrimary ? "text-white" : "text-slate-900"
-                      }`}
-                    >
-                      {step.title}
-                    </h4>
-
-                    {/* Subtitle */}
-                    <p
-                      className={`text-[11.5px] sm:text-[12px] leading-snug ${
-                        step.isPrimary ? "text-white/80" : "text-slate-500"
-                      }`}
-                    >
-                      {step.subtitle}
-                    </p>
-                  </div>
-
-                  {/* Connecting Arrow */}
-                  {index < steps.length - 1 && (
-                    <div className="my-2 flex items-center justify-center lg:my-0 lg:px-2 xl:px-3 text-[#6d5ae6]">
-                      <ArrowRight className="h-5 w-5 stroke-[2.5] rotate-90 lg:rotate-0" />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+        <div className="mt-[44px] grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-[28px] items-start">
+          <div className="rounded-[28px] border border-[#C9BDFB]/20 bg-white/[0.04] p-[18px] sm:p-[24px]">
+            <Image
+              src="/privacy-permissions/icons/req-diagram.svg"
+              alt="Conceptual flow showing Verified actor, Scoped request, Policy and entitlement decision branching to Denied, Unresolved, or Permitted leading to Responsible source decision and Recorded outcome"
+              width={738}
+              height={646}
+              unoptimized
+              className="w-full h-auto"
+            />
           </div>
+
+          <ul className="flex flex-col gap-[10px]">
+            {SEQUENCE_ITEMS.map((item) => (
+              <li
+                key={item.title}
+                className="relative rounded-[18px] border border-[#C9BDFB]/[0.18] bg-white/[0.05] pr-[16px] py-[14px] pl-[38.8px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-[16px] top-[21px] h-[10px] w-[10px] rounded-[5px] ${
+                    item.conflict ? "bg-[#FFB4A6]" : "bg-[#C9BDFB]"
+                  }`}
+                  style={{
+                    boxShadow: item.conflict
+                      ? "0px 0px 12px 0px rgba(232, 115, 91, 1)"
+                      : "0px 0px 12px 0px rgba(118, 87, 232, 1)",
+                  }}
+                />
+                <h3 className="font-[family-name:var(--font-poppins)] text-[15px] font-semibold leading-[22.5px] text-white">
+                  {item.title}
+                </h3>
+                <p
+                  className={`mt-[4px] text-[13.5px] leading-[21px] tracking-[-0.005em] text-[#C9D2EA] ${
+                    item.title === "Verified" ? "xl:whitespace-nowrap" : ""
+                  }`}
+                >
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
