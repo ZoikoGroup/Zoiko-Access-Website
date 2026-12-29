@@ -1,86 +1,92 @@
-"use client";
-
 import Image from "next/image";
+import { DARK_RADIAL_SECTION, GRADIENT_TEXT_DARK, PillEyebrow } from "./shared";
+
+const PRINCIPLES = [
+  {
+    icon: "/privacy-permissions/icons/sec-1.svg",
+    title: "Purpose limitation",
+    body: "Use information within a defined, permitted purpose; review changes before any new use.",
+  },
+  {
+    icon: "/privacy-permissions/icons/sec-2.svg",
+    title: "Minimum necessary sharing",
+    body: "Limit fields, actions and recipients to approved scope; minimization doesn’t imply access.",
+  },
+  {
+    icon: "/privacy-permissions/icons/sec-3.svg",
+    title: "Provenance",
+    body: "Identify the authoritative source and decision evidence; reconcile conflicts with the responsible source.",
+  },
+  {
+    icon: "/privacy-permissions/icons/sec-4.svg",
+    title: "Audit and accountability",
+    body: "Require attributable evidence for decisions and changes in an actual service — no public audit record or implemented-control claim.",
+  },
+];
 
 export default function DesignPrinciples() {
-  const principles = [
-    {
-      image: "/privacy-permissions/app20.png",
-      alt: "Healthcare professionals reviewing data",
-      title: "Purpose limitation",
-      description: "Information is used for the purpose it was shared for.",
-    },
-    {
-      image: "/privacy-permissions/app21.png",
-      alt: "Hospital exterior building",
-      title: "Minimal sharing",
-      description: "Only what a step needs is passed on.",
-    },
-    {
-      image: "/privacy-permissions/app22.png",
-      alt: "Medical treatment suite",
-      title: "Provenance",
-      description: "Where information came from stays visible.",
-    },
-    {
-      image: "/privacy-permissions/app23.png",
-      alt: "Medical professional in surgical face mask",
-      title: "Audit and accountability",
-      description:
-        "Changes to permissions are recorded by the service that owns them.",
-    },
-  ];
-
   return (
-    <section className="w-full bg-white py-16 lg:py-20">
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12">
-        {/* Eyebrow */}
-        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#6d5ae6] uppercase">
-          <span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#6d5ae6]" />
-          <span>SECURITY AND TRANSPARENCY</span>
+    <section className="w-full py-[50px]" style={DARK_RADIAL_SECTION}>
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[704px_1fr] gap-[20px] lg:gap-[60px] items-end">
+          <div>
+            <PillEyebrow dark>Security &amp; transparency</PillEyebrow>
+            <h2 className="mt-[16px] font-[family-name:var(--font-poppins)] text-[32px] sm:text-[38px] lg:text-[44px] font-semibold leading-[1.1] tracking-[-0.02em] text-white">
+              Design requirements, <br className="hidden sm:inline" />
+              <span style={GRADIENT_TEXT_DARK}>not certifications</span>
+            </h2>
+          </div>
+          <p className="text-[16px] lg:text-[17.5px] leading-[28px] text-[#B7C1DE] lg:pb-[6px]">
+            What an authorized service should establish. Actual implementation
+            and verification need separate evidence.
+          </p>
         </div>
 
-        {/* Section Heading */}
-        <h2 className="mb-4 font-bold tracking-tight text-[#111827] text-[30px] sm:text-[36px] lg:text-[40px] [font-family:var(--font-poppins)]">
-          Design principles, not
-          <br className="hidden sm:inline" /> certifications
-        </h2>
-
-        {/* Subtitle */}
-        <p className="mb-10 max-w-[640px] text-[14px] sm:text-[15px] leading-relaxed text-slate-500">
-          These describe how the service is meant to behave. They are not badges,
-          and none of them is a claim of certification.
-        </p>
-
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map((principle, index) => (
-            <div
-              key={index}
-              className="flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-[0_2px_16px_rgba(0,0,0,0.02)] transition hover:shadow-md"
+        <div className="mt-[44px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px]">
+          {PRINCIPLES.map((item) => (
+            <article
+              key={item.title}
+              className="flex flex-col rounded-[26px] border border-[#C9BDFB]/20 bg-white/[0.05] p-[24px]"
             >
-              {/* Card Image */}
-              <div className="relative h-[150px] w-full bg-slate-100 overflow-hidden">
+              <div
+                className="flex h-[50px] w-[50px] items-center justify-center rounded-[14px]"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(118, 87, 232, 1) 0%, rgba(47, 166, 232, 1) 100%)",
+                }}
+              >
                 <Image
-                  src={principle.image}
-                  alt={principle.alt}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover"
+                  src={item.icon}
+                  alt=""
+                  width={22}
+                  height={22}
+                  unoptimized
+                  className="h-[22px] w-[22px]"
                 />
               </div>
-
-              {/* Card Content */}
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <h3 className="mb-2 text-[16px] sm:text-[17px] font-bold tracking-tight text-slate-900 [font-family:var(--font-poppins)]">
-                  {principle.title}
-                </h3>
-                <p className="text-[13px] leading-[1.6] text-slate-500">
-                  {principle.description}
-                </p>
-              </div>
-            </div>
+              <h3 className="mt-[14px] font-[family-name:var(--font-poppins)] text-[17px] font-semibold leading-[26px] text-white">
+                {item.title}
+              </h3>
+              <p className="mt-[6px] text-[14px] leading-[22.4px] text-[#C9D2EA]">
+                {item.body}
+              </p>
+            </article>
           ))}
+        </div>
+
+        <div className="mt-[18px] flex items-center gap-[10px]">
+          <Image
+            src="/privacy-permissions/icons/sec-info.svg"
+            alt=""
+            width={18}
+            height={22}
+            unoptimized
+            className="h-[22px] w-[18px] shrink-0"
+          />
+          <p className="text-[13.5px] leading-[21px] text-[#B7C1DE]">
+            No compliance seals, encryption guarantees, regulatory endorsements
+            or certifications are shown.
+          </p>
         </div>
       </div>
     </section>

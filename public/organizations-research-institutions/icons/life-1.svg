@@ -1,0 +1,20 @@
+<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_1930_6239)">
+<path d="M6 28C6 15.8497 15.8497 6 28 6C40.1503 6 50 15.8497 50 28C50 40.1503 40.1503 50 28 50C15.8497 50 6 40.1503 6 28Z" fill="white"/>
+<path d="M37 28C37 32.9706 32.9706 37 28 37C23.0294 37 19 32.9706 19 28C19 23.0294 23.0294 19 28 19C32.9706 19 37 23.0294 37 28Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6944D5"/>
+<path d="M33 28C33 30.7614 30.7614 33 28 33C25.2386 33 23 30.7614 23 28C23 25.2386 25.2386 23 28 23C30.7614 23 33 25.2386 33 28Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#6944D5"/>
+<path d="M28 29.5C28.8284 29.5 29.5 28.8284 29.5 28C29.5 27.1716 28.8284 26.5 28 26.5C27.1716 26.5 26.5 27.1716 26.5 28C26.5 28.8284 27.1716 29.5 28 29.5Z" fill="#6944D5"/>
+</g>
+<defs>
+<filter id="filter0_d_1930_6239" x="0" y="0" width="56" height="56" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="6" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_1930_6239"/>
+<feOffset/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.462745 0 0 0 0 0.341176 0 0 0 0 0.909804 0 0 0 0.35 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1930_6239"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1930_6239" result="shape"/>
+</filter>
+</defs>
+</svg>

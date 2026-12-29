@@ -1,21 +1,28 @@
-import { fontPoppins } from "@/components/find-care/fonts";
+import React from "react";
 
-export const IMG = "/organizations-research-institutions";
-export const heading = `${fontPoppins} font-semibold tracking-tight`;
+export const DARK_SECTION_STYLE: React.CSSProperties = {
+  backgroundImage:
+    "radial-gradient(circle at 85% 0%, rgba(118, 87, 232, 0.35) 0%, rgba(118, 87, 232, 0) 60%), linear-gradient(135deg, rgba(15, 26, 68, 1) 0%, rgba(22, 36, 90, 1) 60%, rgba(36, 59, 115, 1) 100%)",
+};
 
-// Small uppercase label with a short rule in front, used above section titles.
 export function Eyebrow({
   children,
-  light = false,
+  dark = false,
 }: {
   children: React.ReactNode;
-  light?: boolean;
+  dark?: boolean;
 }) {
   return (
-    <div className="mb-3 flex items-center gap-2.5">
-      <span className={`h-0.5 w-5 ${light ? "bg-[#C9D3F5]" : "bg-[#7B5CF0]"}`} />
+    <div className="inline-flex items-center gap-[10px]">
       <span
-        className={`text-xs font-semibold uppercase tracking-widest ${light ? "text-[#C9D3F5]" : "text-[#7B5CF0]"}`}
+        className={`block w-[28px] h-[2px] shrink-0 ${
+          dark ? "bg-[#C9BDFB]" : "bg-[#7657E8]"
+        }`}
+      />
+      <span
+        className={`text-[12px] font-semibold leading-[19.2px] tracking-[0.14em] uppercase ${
+          dark ? "text-[#C9BDFB]" : "text-[#7657E8]"
+        }`}
       >
         {children}
       </span>

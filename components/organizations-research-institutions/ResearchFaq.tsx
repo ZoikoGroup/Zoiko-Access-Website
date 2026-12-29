@@ -1,58 +1,121 @@
-import { Eyebrow, heading } from "./shared";
+import Image from "next/image";
+import { fontPoppins } from "@/components/find-care/fonts";
+import { Eyebrow } from "./shared";
 
-const faqs = [
+const FAQS = [
   {
-    q: "Does this provide direct patient records?",
-    a: "No. There is no public or automatic access to patient records.",
+    q: "What is responsible healthcare research collaboration?",
+    a: "Institution-specific evaluation of a defined research purpose, applicable authority, ethics, rights, source stewardship and safeguards before any authorized use.",
+    open: true,
+  },
+  {
+    q: "Can I access direct patient records here?",
+    a: "No. This page provides information only; it does not offer record access, search or upload.",
+    open: true,
   },
   {
     q: "What is available today?",
-    a: "Informational guidance only. No datasets, participant recruitment or research portal is available from this page.",
+    a: "Educational guidance. No dataset, recruitment, study enrollment or research portal is offered by this page.",
   },
   {
-    q: "Does affiliation with a university grant access?",
-    a: "No. Purpose, lawful authority, ethics review, participant rights and security are evaluated separately for every study.",
+    q: "Does university affiliation grant access?",
+    a: "No. Affiliation does not replace separate study, authority, custody, ethics, role and security decisions.",
   },
   {
     q: "Does this page mean a study is ethics-approved?",
-    a: "No. Ethics approval comes only from an independent ethics committee, where applicable.",
+    a: "No. Applicable independent review must be determined and documented for the specific study.",
   },
   {
-    q: "Who owns decisions about data?",
-    a: "The data custodian, within law and policy. Researchers, sponsors and clinicians cannot approve access on the custodian's behalf.",
+    q: "Who decides whether data may be released?",
+    a: "The responsible custodian and authorized decision-makers within approved scope and applicable rules. Ethics or sponsorship alone does not authorize access.",
+  },
+  {
+    q: "Does consent automatically grant research access?",
+    a: "No. Applicable basis, scope, rights and other required approvals must be assessed separately.",
+  },
+  {
+    q: "Can I join a study or withdraw here?",
+    a: "No. Use the responsible study institution’s verified channels where available; effects of withdrawal depend on applicable arrangements.",
+  },
+  {
+    q: "Is aggregate data always safe to publish?",
+    a: "No. Output release requires appropriate authorization and disclosure review; aggregation alone does not guarantee safety.",
+  },
+  {
+    q: "Can researchers collaborate across countries?",
+    a: "Only where separately reviewed and authorized under applicable arrangements, source scope and transfer restrictions.",
   },
   {
     q: "Can we discuss a research program?",
-    a: "A contact route appears only once a staffed, approved route exists. Start by reviewing the governance process on this page.",
+    a: "A separate approved staffed business route may be offered when validated. Until then, explore the governance and organization pathways.",
   },
 ];
 
 export default function ResearchFaq() {
   return (
-    <section className="bg-[#F8F8FD] px-6 py-16 lg:px-16">
-      <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-28">
-        <div>
-          <Eyebrow>Questions, answered</Eyebrow>
-          <h2 className={`${heading} text-3xl text-[#16245A] md:text-[40px] md:leading-[1.2]`}>
-            What&apos;s available, what approval means, who decides.
-          </h2>
+    <section className="w-full bg-[#F6F9FC] py-[50px]">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-[50px]">
+        <div className="mb-[40px]">
+          <div className="mb-[16px]">
+            <Eyebrow>FAQ</Eyebrow>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-[56px] items-end">
+            <h2
+              className={`${fontPoppins} text-[30px] sm:text-[36px] font-semibold leading-[43.2px] tracking-[-0.02em] text-[#16245A]`}
+            >
+              Questions, answered first
+            </h2>
+            <p className="text-[17px] font-normal leading-[27.2px] text-[#5B6678]">
+              Clear answers about what this page does — and doesn’t — offer.
+            </p>
+          </div>
         </div>
 
-        <div className="divide-y divide-[#E4E7F2] border-y border-[#E4E7F2]">
-          {faqs.map((f, i) => (
-            <details key={f.q} open={i === 0} className="group py-6 lg:pl-14">
-              <summary
-                className={`${heading} flex cursor-pointer list-none items-center justify-between gap-6 pr-3 text-lg text-[#16245A] [&::-webkit-details-marker]:hidden`}
+        <div className="grid grid-cols-1 lg:grid-cols-[460px_1fr] xl:grid-cols-[522px_1fr] gap-8 lg:gap-[36px] items-start">
+          {/* Left Microscope Photo */}
+          <div
+            className="relative h-[380px] sm:h-[460px] w-full rounded-[24px] overflow-hidden"
+            style={{
+              background:
+                "linear-gradient(140deg, rgba(53, 80, 184, 1) 0%, rgba(22, 36, 90, 1) 100%)",
+            }}
+          >
+            <Image
+              src="/organizations-research-institutions/ri-faq-microscope.webp"
+              alt="Scientist examining a sample under a microscope"
+              fill
+              sizes="(max-width: 1024px) 100vw, 522px"
+              className="object-cover"
+            />
+          </div>
+
+          {/* Right Accordion List */}
+          <div className="border-t border-[#E3E8F2]">
+            {FAQS.map((item) => (
+              <details
+                key={item.q}
+                open={item.open}
+                className="group border-b border-[#E3E8F2]"
               >
-                {f.q}
-                <span aria-hidden="true" className="shrink-0 text-lg text-[#7B5CF0]">
-                  <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">−</span>
-                </span>
-              </summary>
-              <p className="mt-3 text-sm leading-6 text-[#5B6B8C] lg:pl-3.5">{f.a}</p>
-            </details>
-          ))}
+                <summary className="list-none py-[18px] px-[4px] flex items-center justify-between gap-4 cursor-pointer [&::-webkit-details-marker]:hidden">
+                  <span
+                    className={`${fontPoppins} text-[16px] font-semibold leading-[24px] text-[#16245A]`}
+                  >
+                    {item.q}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`${fontPoppins} text-[20px] font-semibold leading-none text-[#7657E8] shrink-0 transition-transform duration-200 group-open:rotate-45`}
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pb-[18px] pl-[4px] pr-[40px] text-[15px] font-normal leading-[24px] text-[#273444]">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

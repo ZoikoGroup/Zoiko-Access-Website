@@ -12,14 +12,15 @@ import {
   SecurityInteroperability,
   EvaluationPathway,
   UseCasePatterns,
+  PublicEvidence,
   ResearchFaq,
   TrustNextStep,
 } from "@/components/organizations-research-institutions";
 
 export const metadata: Metadata = {
-  title: "Research Institutions | Zoiko Access",
+  title: "Research Institutions | Organizations | Zoiko Access",
   description:
-    "The principles and governance that should guide healthcare research collaboration. Any operational data access requires separate, verified authorization.",
+    "Explore how research institutions can evaluate healthcare collaboration through study-specific authority, ethical review, participant protection and accountable data stewardship.",
 };
 
 export default function ResearchInstitutionsPage() {
@@ -36,6 +37,7 @@ export default function ResearchInstitutionsPage() {
       <SecurityInteroperability />
       <EvaluationPathway />
       <UseCasePatterns />
+      <PublicEvidence />
       <ResearchFaq />
       <TrustNextStep />
     </main>

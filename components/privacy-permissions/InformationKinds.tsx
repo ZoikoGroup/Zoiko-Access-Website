@@ -1,121 +1,138 @@
-"use client";
-
 import Image from "next/image";
+import { GRADIENT_TEXT_LIGHT, PillEyebrow } from "./shared";
+
+const CARDS = [
+  {
+    img: "/privacy-permissions/pp-info-1.webp",
+    icon: "/privacy-permissions/icons/info-1.svg",
+    title: "Public website information",
+    desc: "General site use, such as information associated with website operation.",
+    note: "Responsible publishing entity, as identified in the applicable notice. No claim of zero tracking.",
+  },
+  {
+    img: "/privacy-permissions/pp-info-2.webp",
+    icon: "/privacy-permissions/icons/info-2.svg",
+    title: "Account information",
+    desc: "Identity and sign-in details for a separately offered account.",
+    note: "Only where an account service exists — there’s no account on this page.",
+  },
+  {
+    img: "/privacy-permissions/pp-info-3.webp",
+    icon: "/privacy-permissions/icons/info-3.svg",
+    title: "Coordination metadata",
+    desc: "Information supporting a request, referral or appointment in a separately authorized service.",
+    note: "Participating organizations; no access to actual requests here.",
+  },
+  {
+    img: "/privacy-permissions/pp-info-4.webp",
+    icon: "/privacy-permissions/icons/info-4.svg",
+    title: "Clinical source records",
+    desc: "Source records maintained by a provider or authorized institution.",
+    note: "Source responsibility retained; no clinical records shown or uploaded.",
+  },
+];
 
 export default function InformationKinds() {
-  const cards = [
-    {
-      image: "/privacy-permissions/app1.png",
-      alt: "Doctor using mobile phone",
-      title: "Public website data",
-      scope: "General browsing on this public website.",
-      accountable: "The organization that publishes the website.",
-      processing: "Active on public pages",
-    },
-    {
-      image: "/privacy-permissions/app2.png",
-      alt: "Surgical team under operating lights",
-      title: "Account information",
-      scope: "Details used to identify and sign in an account holder.",
-      accountable: "The organization providing the account service.",
-      processing: "Potential, only where an account exists",
-    },
-    {
-      image: "/privacy-permissions/app3.png",
-      alt: "Healthcare professional consulting with patient",
-      title: "Coordination metadata",
-      scope:
-        "Information about requests, referrals or appointments being coordinated.",
-      accountable: "The participating organizations involved.",
-      processing: "Potential, only for supported services",
-    },
-    {
-      image: "/privacy-permissions/app4.png",
-      alt: "Reviewing and completing medical paperwork",
-      title: "Clinical source records",
-      scope: "Original records held by a healthcare provider.",
-      accountable: "The provider or institution that holds them.",
-      processing: "Not held by this public page",
-    },
-  ];
-
   return (
-    <section className="w-full bg-white py-16 lg:py-20">
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-10 lg:px-12">
-        {/* Eyebrow */}
-        <div className="mb-3 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#6d5ae6] uppercase">
-          <span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#6d5ae6]" />
-          <span>WHAT &apos;INFORMATION&apos; MEANS</span>
+    <section id="information" className="w-full bg-white py-[50px]">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-[50px]">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-5 lg:gap-[60px] items-end mb-[44px]">
+          <div>
+            <div className="mb-[16px]">
+              <PillEyebrow>Information types</PillEyebrow>
+            </div>
+            <h2 className="font-[family-name:var(--font-poppins)] text-[32px] sm:text-[40px] lg:text-[44px] font-semibold leading-[1.1] lg:leading-[48.4px] tracking-[-0.025em] text-[#16245A]">
+              Information has different
+              <br />
+              <span style={GRADIENT_TEXT_LIGHT}>
+                sources and responsibilities
+              </span>
+            </h2>
+          </div>
+          <p className="text-[17.5px] font-normal leading-[28px] text-[#5B6678] lg:pb-1">
+            These examples explain categories — they aren’t a verified
+            processing inventory. Consult the applicable approved notice for
+            actual processing.
+          </p>
         </div>
 
-        {/* Section Heading */}
-        <h2 className="mb-4 font-bold tracking-tight text-[#111827] text-[30px] sm:text-[36px] lg:text-[40px] [font-family:var(--font-poppins)]">
-          Four kinds of information,
-          <br />
-          four different owners
-        </h2>
-
-        {/* Subtitle */}
-        <p className="mb-10 max-w-[620px] text-[14px] sm:text-[15px] leading-relaxed text-slate-500">
-          Each kind has its own scope and accountable organization, and whether it
-          applies depends on the service.
-        </p>
-
-        {/* 2x2 Grid */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-          {cards.map((card, index) => (
-            <div
-              key={index}
-              className="flex flex-col sm:flex-row gap-5 rounded-2xl border border-slate-100 bg-white p-5 sm:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.03)] transition hover:shadow-md"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px] mb-[22px]">
+          {CARDS.map((card) => (
+            <article
+              key={card.title}
+              className="relative bg-white border border-[#ECE7FB] rounded-[26px] overflow-hidden flex flex-col"
             >
-              {/* Left Image Thumbnail */}
-              <div className="relative h-[160px] w-full sm:h-auto sm:w-[170px] lg:w-[190px] shrink-0 overflow-hidden rounded-xl bg-slate-100">
+              <div
+                className="relative h-[150px] w-full shrink-0"
+                style={{
+                  background:
+                    "linear-gradient(150deg, rgba(118, 87, 232, 1) 0%, rgba(36, 59, 115, 1) 100%)",
+                }}
+              >
                 <Image
-                  src={card.image}
-                  alt={card.alt}
+                  src={card.img}
+                  alt={card.title}
                   fill
-                  sizes="(min-width: 1024px) 190px, (min-width: 640px) 170px, 100vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 323px"
                   className="object-cover"
                 />
               </div>
 
-              {/* Right Content */}
-              <div className="flex flex-1 flex-col justify-between py-0.5">
-                <h3 className="mb-3 text-[17px] sm:text-[18px] font-bold tracking-tight text-slate-900 [font-family:var(--font-poppins)]">
+              {/* Floating Icon Square */}
+              <div className="absolute left-[16px] top-[122px] w-[50px] h-[50px] rounded-[16px] bg-white shadow-[0px_10px_24px_0px_rgba(36,59,115,0.14)] flex items-center justify-center z-10">
+                <Image
+                  src={card.icon}
+                  alt=""
+                  width={22}
+                  height={22}
+                  className="w-[22px] h-[22px]"
+                />
+              </div>
+
+              <div className="px-[22px] pt-[34px] pb-[22px] flex flex-col flex-1 gap-[8px]">
+                <h3 className="font-[family-name:var(--font-poppins)] text-[17px] font-semibold leading-[23px] text-[#16245A]">
                   {card.title}
                 </h3>
-
-                <div className="flex flex-col gap-2.5">
-                  <div>
-                    <span className="block text-[9.5px] font-bold tracking-[0.1em] text-[#6366f1] uppercase">
-                      EXAMPLE SCOPE
-                    </span>
-                    <p className="text-[12px] sm:text-[12.5px] leading-snug text-slate-600">
-                      {card.scope}
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="block text-[9.5px] font-bold tracking-[0.1em] text-[#6366f1] uppercase">
-                      ACCOUNTABLE
-                    </span>
-                    <p className="text-[12px] sm:text-[12.5px] leading-snug text-slate-600">
-                      {card.accountable}
-                    </p>
-                  </div>
-
-                  <div>
-                    <span className="block text-[9.5px] font-bold tracking-[0.1em] text-[#6366f1] uppercase">
-                      PROCESSING
-                    </span>
-                    <p className="text-[12px] sm:text-[12.5px] leading-snug text-slate-600">
-                      {card.processing}
-                    </p>
-                  </div>
+                <p className="text-[14px] font-normal leading-[22.4px] text-[#273444] flex-1">
+                  {card.desc}
+                </p>
+                <div className="mt-auto pt-[12px] border-t border-dashed border-[#E2DBFB]">
+                  <p className="text-[12.5px] font-normal leading-[20px] text-[#5B6678]">
+                    {card.note}
+                  </p>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
+        </div>
+
+        {/* Controller Rule Gradient Banner */}
+        <div
+          className="rounded-[24px] px-[26px] py-[22px] flex flex-col sm:flex-row sm:items-center gap-[18px]"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(22, 36, 90, 1) 0%, rgba(53, 80, 184, 1) 100%)",
+          }}
+        >
+          <span className="w-[52px] h-[52px] rounded-[16px] bg-white/[0.14] flex items-center justify-center shrink-0">
+            <Image
+              src="/privacy-permissions/icons/ctrl-rule.svg"
+              alt=""
+              width={22}
+              height={22}
+              className="w-[22px] h-[22px] brightness-0 invert"
+            />
+          </span>
+          <div className="min-w-0">
+            <div className="text-[12px] font-bold tracking-[0.14em] uppercase text-white mb-[4px]">
+              CONTROLLER RULE
+            </div>
+            <p className="text-[16px] font-normal leading-[25.6px] text-[#D6DDF2]">
+              No controller, processor, retention period or geographic transfer
+              is named here as fact. The legal notice is separate and must come
+              from the responsible organization.
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -1,52 +1,57 @@
-"use client";
-
 import Link from "next/link";
 
 export default function PrivacyCta() {
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-r from-[#1a1b5c] via-[#2c2b7e] to-[#473dbd] py-20 lg:py-28 text-white text-center">
-      {/* Background ambient lighting */}
-      <div
-        className="pointer-events-none absolute -bottom-32 -left-32 h-[450px] w-[450px] rounded-full bg-indigo-500/15 blur-[100px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-32 -right-32 h-[450px] w-[450px] rounded-full bg-purple-500/20 blur-[100px]"
-        aria-hidden="true"
-      />
+    <section className="w-full bg-white py-[50px]">
+      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-[50px]">
+        <div
+          className="rounded-[40px] px-[28px] py-[40px] sm:px-[48px] lg:p-[64px]"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 30% 62% at 88% 8%, rgba(232, 108, 180, 0.55) 0%, rgba(232, 108, 180, 0) 70%), radial-gradient(ellipse 36% 72% at 0% 100%, rgba(47, 166, 232, 0.45) 0%, rgba(47, 166, 232, 0) 68%), linear-gradient(120deg, rgba(22, 36, 90, 1) 0%, rgba(53, 80, 184, 1) 58%, rgba(118, 87, 232, 1) 100%)",
+          }}
+        >
+          <h2 className="font-[family-name:var(--font-poppins)] text-[34px] sm:text-[44px] lg:text-[52px] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
+            Start with understanding.
+          </h2>
+          <p className="mt-[14px] max-w-[620px] text-[16px] lg:text-[17px] leading-[27.2px] text-[#D6DDF2]">
+            Review how permissions work, then find the applicable privacy notice
+            or verified responsible channel where available.
+          </p>
 
-      <div className="relative mx-auto max-w-[800px] px-6 sm:px-10">
-        {/* Eyebrow */}
-        <div className="mb-4 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#c4b5fd] uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#c4b5fd]" />
-          <span>YOUR NEXT STEP</span>
-        </div>
+          <div className="mt-[26px] flex flex-wrap items-center gap-[12px]">
+            <a
+              href="#permissions"
+              className="inline-flex h-[52px] items-center gap-[8px] rounded-full bg-white px-[24px] text-[15.5px] font-semibold text-[#16245A] shadow-[0px_14px_30px_0px_rgba(118,87,232,0.35)] transition-opacity hover:opacity-95"
+            >
+              Understand permissions
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#notice-help"
+              className="inline-flex h-[52px] items-center rounded-full border border-white/40 bg-white/[0.12] px-[24px] text-[15.5px] font-semibold text-white transition-colors hover:bg-white/[0.18]"
+            >
+              Find the applicable privacy notice
+            </a>
+          </div>
 
-        {/* Heading */}
-        <h2 className="mb-4 text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-tight text-white [font-family:var(--font-poppins)]">
-          Start with understanding.
-        </h2>
-
-        {/* Subtitle */}
-        <p className="mx-auto mb-10 max-w-[560px] text-[14px] sm:text-[15.5px] leading-relaxed text-slate-200">
-          Understand permissions, read the notice for your location, then use an
-          account or rights channel only where one is genuinely available.
-        </p>
-
-        {/* Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="#permissions"
-            className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-[#1e1b4b] shadow-lg transition hover:bg-slate-100"
-          >
-            Understand permissions
-          </Link>
-          <Link
-            href="#privacy-notice"
-            className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-[14px] font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-          >
-            Read the privacy notice
-          </Link>
+          <div className="mt-[30px] flex flex-wrap items-center gap-[10px] border-t border-white/20 pt-[24px]">
+            <span className="text-[13px] leading-[20.8px] text-[#C9D2EA]">
+              Related:
+            </span>
+            <Link
+              href="/for-caregivers"
+              className="inline-flex h-[36px] items-center rounded-full bg-white/[0.12] px-[16px] text-[14px] leading-[22.4px] text-white transition-colors hover:bg-white/[0.2]"
+            >
+              Understanding caregiver support
+            </Link>
+            <Link
+              href="/help-center"
+              className="inline-flex h-[36px] items-center rounded-full bg-white/[0.12] px-[16px] text-[14px] leading-[22.4px] text-white transition-colors hover:bg-white/[0.2]"
+            >
+              General support information
+            </Link>
+          </div>
         </div>
       </div>
     </section>

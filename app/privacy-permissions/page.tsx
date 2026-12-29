@@ -7,15 +7,13 @@ import {
   InformationKinds,
   WhoMayAccess,
   WhyInformationUsed,
-  ChoiceVsPermission,
   KindsOfAuthority,
   RequestToOutcome,
   YourRights,
   PermissionLifecycle,
   DesignPrinciples,
-  PrivacyFaq,
   WhereToTakeQuestions,
-  WhatIsMissing,
+  PrivacyFaq,
   PrivacyCta,
 } from "@/components/privacy-permissions";
 
@@ -41,15 +39,13 @@ export default function PrivacyPermissionsPage() {
       <InformationKinds />
       <WhoMayAccess />
       <WhyInformationUsed />
-      <ChoiceVsPermission />
       <KindsOfAuthority />
       <RequestToOutcome />
       <YourRights />
       <PermissionLifecycle />
       <DesignPrinciples />
-      <PrivacyFaq />
       <WhereToTakeQuestions />
-      <WhatIsMissing />
+      <PrivacyFaq />
       <PrivacyCta />
     </main>
   );

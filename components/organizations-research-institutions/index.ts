@@ -9,5 +9,6 @@ export { default as ConsentPermissions } from "./ConsentPermissions";
 export { default as SecurityInteroperability } from "./SecurityInteroperability";
 export { default as EvaluationPathway } from "./EvaluationPathway";
 export { default as UseCasePatterns } from "./UseCasePatterns";
+export { default as PublicEvidence } from "./PublicEvidence";
 export { default as ResearchFaq } from "./ResearchFaq";
 export { default as TrustNextStep } from "./TrustNextStep";

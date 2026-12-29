@@ -1,55 +1,128 @@
-import { Eyebrow, heading } from "./shared";
+import Image from "next/image";
+import { fontPoppins } from "@/components/find-care/fonts";
+import { DARK_SECTION_STYLE, Eyebrow } from "./shared";
 
-const steps = [
-  { title: "Define purpose", text: "A specific research question and scope." },
-  { title: "Assess authority", text: "Lawful basis and institutional authority." },
-  { title: "Govern access", text: "Who may access what, and why." },
-  { title: "Evaluate feasibility", text: "Technical and operational fit." },
-  { title: "Authorize", text: "An explicit, recorded decision by accountable parties." },
-  { title: "Review", text: "Ongoing oversight and the ability to stop." },
+const STEPS = [
+  {
+    icon: "/organizations-research-institutions/icons/life-1.svg",
+    owner: "Research office / accountable sponsor",
+    title: "Define purpose",
+    desc: "Identify question, purpose, population and scope.",
+    gate: "No further evaluation if undefined.",
+  },
+  {
+    icon: "/organizations-research-institutions/icons/life-2.svg",
+    owner: "Legal / privacy and ethics reviewers",
+    title: "Assess authority",
+    desc: "Evaluate applicable basis, rights and ethics requirements.",
+    gate: "Unresolved means stop.",
+  },
+  {
+    icon: "/organizations-research-institutions/icons/life-3.svg",
+    owner: "Custodian and authorized parties",
+    title: "Govern access",
+    desc: "Define permissible source, data, recipient, role, purpose and retention.",
+    gate: "Scope conflict stops access.",
+  },
+  {
+    icon: "/organizations-research-institutions/icons/life-4.svg",
+    owner: "Institutional IT / security and operations",
+    title: "Evaluate feasibility",
+    desc: "Assess technical controls, risks and source compatibility.",
+    gate: "Validated safeguards or redesign.",
+  },
+  {
+    icon: "/organizations-research-institutions/icons/life-5.svg",
+    owner: "Accountable institution",
+    title: "Authorize",
+    desc: "Separately approve scoped participation and access.",
+    gate: "No automatic advancement.",
+  },
+  {
+    icon: "/organizations-research-institutions/icons/life-6.svg",
+    owner: "Study governance and custodian",
+    title: "Review",
+    desc: "Monitor conditions, amendments, access review and stop criteria.",
+    gate: "Review, suspend, amend or close.",
+  },
 ];
 
 export default function CollaborationLifecycle() {
   return (
-    <section id="lifecycle" className="scroll-mt-24 bg-[#F1F1F1] px-6 py-16 lg:px-16">
-      <div className="mx-auto w-full max-w-[1220px]">
-        <Eyebrow>Research collaboration lifecycle</Eyebrow>
-        <h2 className={`${heading} mb-3 text-3xl text-[#16245A] md:text-4xl`}>
-          Six steps. None of them is automatic.
-        </h2>
-        <p className="mb-10 text-base leading-7 text-[#5B6B8C]">
-          A conceptual sequence — no step is shown as approved.
-        </p>
+    <section
+      id="lifecycle"
+      className="w-full py-[56px] lg:py-[68px]"
+      style={DARK_SECTION_STYLE}
+    >
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-[50px]">
+        <div className="mb-[40px]">
+          <div className="mb-[16px]">
+            <Eyebrow dark>Research lifecycle</Eyebrow>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-[56px] items-end">
+            <h2
+              className={`${fontPoppins} text-[30px] sm:text-[36px] font-semibold leading-[43.2px] tracking-[-0.02em] text-white`}
+            >
+              Six decisions before and during a collaboration
+            </h2>
+            <p className="text-[17px] font-normal leading-[27.2px] text-[#C9D2EA]">
+              This is a conceptual sequence. None of its steps indicates an
+              actual study status.
+            </p>
+          </div>
+        </div>
 
-        {/* Timeline: a line down the left on small screens, down the middle on wide ones */}
-        <ol className="relative">
-          <span
-            aria-hidden="true"
-            className="absolute bottom-0 left-[21px] top-0 w-0.5 bg-gradient-to-b from-[#7B5CF0] to-[#3B5BDB] lg:left-1/2 lg:-translate-x-1/2"
-          />
-          {steps.map((s, i) => {
-            const right = i % 2 === 1;
-            return (
-              <li
-                key={s.title}
-                className={`relative pb-9 pl-16 lg:w-1/2 ${right ? "lg:ml-auto lg:pl-12" : "lg:pl-0 lg:pr-12"}`}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-[14px]">
+          {STEPS.map((step) => (
+            <div
+              key={step.title}
+              className="relative bg-white/[0.06] border border-[#C9BDFB]/30 rounded-[18px] px-[16px] pt-[70px] pb-[18px] flex flex-col"
+            >
+              {/* Extracted Figma Step Circle */}
+              <Image
+                src={step.icon}
+                alt=""
+                width={56}
+                height={56}
+                className="absolute left-[11px] top-[7px] w-[56px] h-[56px]"
+              />
+
+              <p className="text-[12px] font-semibold leading-[19.2px] text-[#B7A6FF] mb-[8px]">
+                {step.owner}
+              </p>
+
+              <h3
+                className={`${fontPoppins} text-[16.5px] font-semibold leading-[22.27px] text-white mb-[8px]`}
               >
-                <span
-                  className={`${heading} absolute left-0 top-0 flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#7B5CF0] bg-white text-base text-[#7B5CF0] ${right ? "lg:-left-[22px]" : "lg:left-auto lg:-right-[22px]"}`}
-                >
-                  {i + 1}
-                </span>
-                <div className="rounded-2xl border border-[#E4E7F2] bg-white p-5">
-                  <h3 className={`${heading} mb-1 text-lg text-[#16245A]`}>{s.title}</h3>
-                  <p className="pb-1.5 text-sm leading-6 text-[#5B6B8C]">{s.text}</p>
-                  <span className="inline-block rounded-md bg-[#FFF1DC] px-2 py-0.5 text-xs font-semibold text-[#8A5A00]">
-                    Conceptual
-                  </span>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                {step.title}
+              </h3>
+
+              <p className="text-[13.5px] font-normal leading-[21.6px] text-[#C9D2EA] mb-[10px] flex-1">
+                {step.desc}
+              </p>
+
+              <div className="mt-auto pt-[10px] border-t border-white/14">
+                <p className="text-[12.5px] font-normal leading-[20px] text-[#FFD6A8]">
+                  {step.gate}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="pt-[22px] flex items-center gap-[10px]">
+          <Image
+            src="/organizations-research-institutions/icons/life-info.svg"
+            alt=""
+            width={18}
+            height={22}
+            className="w-[18px] h-[22px] shrink-0"
+          />
+          <p className="text-[13.5px] font-normal leading-[21.6px] text-[#B7C1DE]">
+            Static reference only — no progress bar, status, timeline,
+            application or automatic progression.
+          </p>
+        </div>
       </div>
     </section>
   );
